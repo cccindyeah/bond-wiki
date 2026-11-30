@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>為什麼降息時，債券價格可能上漲？｜固定收益研究簡報</title>
+  <style>
+    :root {
+      --navy: #0F2342;
+      --navy-mid: #1B365D;
+      --navy-soft: #2B4B7C;
+      --ivory: #FAF8F3;
+      --cream: #F1ECE1;
+      --white: #FFFFFF;
+      --gold: #B69148;
+      --gold-dark: #8C6A28;
+      --gold-soft: #F3EAD6;
+      --ink: #1A2433;
+      --muted: #556274;
+      --border: #DFD8C8;
+      --pos: #1E6B52;
+      --pos-bg: #EBF5F0;
+      --neg: #9B2C2C;
+      --neg-bg: #FDF0F0;
+      --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "SF Mono", Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: #E8E2D5;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .deck-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      max-width: 1320px;
+      margin: 0 auto;
+      background: var(--ivory);
+      box-shadow: 0 12px 40px rgba(15, 35, 66, 0.14);
+    }
+
+    /* Top Research Report Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 28px;
+      background: var(--navy);
+      color: var(--ivory);
+      border-bottom: 3px solid var(--gold);
+      flex-shrink: 0;
+    }
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      font-weight: 600;
+    }
+    .topbar-tag {
+      padding: 2px 8px;
+      border: 1px solid var(--gold);
+      color: #E7D2A2;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      border-radius: 3px;
+    }
+    .topbar-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      color: #D9E1EC;
+    }
+    .progress-track {
+      width: 140px;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--gold);
+      transition: width 0.22s ease;
+    }
+
+    /* Slide Stage */
+    .stage {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+      padding: 18px 30px 12px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    section.slide {
+      display: none;
+      flex-direction: column;
+      height: 100%;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    section.slide.active {
+      display: flex;
+    }
+
+    .slide-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      flex-shrink: 0;
+    }
+    .slide-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 3px;
+    }
+    .slide-title {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.25;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+      min-height: 0;
+    }
+
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 7px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .slide-footer code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--navy-mid);
+      background: var(--cream);
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+
+    /* Grids & Cards */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: stretch; }
+    .grid-2-wide { display: grid; grid-template-columns: 1.05fr 1.15fr; gap: 16px; align-items: stretch; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-items: stretch; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; align-items: stretch; }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card-navy {
+      background: var(--navy);
+      color: var(--ivory);
+      border-color: var(--navy);
+    }
+    .card-cream {
+      background: var(--cream);
+      border-color: var(--border);
+    }
+    .card-accent {
+      border-top: 3px solid var(--gold);
+    }
+    .card h3 {
+      margin: 0;
+      font-size: 15px;
+      color: var(--navy);
+      font-weight: 700;
+    }
+    .card-navy h3 { color: #E7D2A2; }
+    .card p, .card li {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.52;
+    }
+    .card ul, .card ol {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 3px;
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+      border: 1px solid #DEC898;
+      width: fit-content;
+    }
+    .badge-navy {
+      background: #E8EEF7;
+      color: var(--navy);
+      border-color: #C4D2E7;
+    }
+
+    .formula-box {
+      background: var(--cream);
+      border-left: 4px solid var(--navy);
+      padding: 10px 14px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+    }
+    th {
+      background: var(--navy);
+      color: var(--ivory);
+      text-align: left;
+      padding: 8px 10px;
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+    td {
+      padding: 7px 10px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.45;
+    }
+    tr:nth-child(even) td { background: #FCFBF8; }
+    .num { text-align: right; font-family: var(--font-mono); font-weight: 600; }
+    .pos { color: var(--pos); font-weight: 700; }
+    .neg { color: var(--neg); font-weight: 700; }
+
+    /* Cover Slide */
+    .cover-hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+      color: var(--ivory);
+      padding: 28px 32px;
+      border-radius: 8px;
+      border-left: 6px solid var(--gold);
+    }
+    .cover-hero h1 {
+      margin: 6px 0 10px;
+      font-size: 32px;
+      line-height: 1.25;
+      color: var(--white);
+    }
+    .cover-sub {
+      font-size: 15px;
+      color: #D7E0EC;
+      margin: 0;
+    }
+
+    /* Interactive Slide 05 Controls */
+    .controls-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      background: var(--cream);
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    .slider-group label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .slider-group input[type="range"] {
+      width: 100%;
+      accent-color: var(--navy);
+      cursor: pointer;
+    }
+    .preset-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .preset-btn {
+      font-size: 11.5px;
+      padding: 4px 9px;
+      border: 1px solid var(--navy-soft);
+      background: var(--white);
+      color: var(--navy);
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-weight: 600;
+    }
+    .preset-btn:hover { background: var(--gold-soft); border-color: var(--gold-dark); }
+
+    .svg-panel {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Bottom Navigation */
+    .bottombar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 28px;
+      background: var(--cream);
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-btn {
+      padding: 6px 14px;
+      border-radius: 4px;
+      border: 1px solid var(--navy);
+      background: var(--white);
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: var(--font-sans);
+    }
+    .nav-btn.primary {
+      background: var(--navy);
+      color: var(--ivory);
+    }
+    .nav-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+    .dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #C9C1B0;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+    .dot.active {
+      background: var(--gold-dark);
+      width: 22px;
+      border-radius: 5px;
+    }
+    .kbd-hint {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .cite {
+      font-size: 11px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+<div class="deck-shell">
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span class="topbar-tag">FIXED INCOME RESEARCH</span>
+      <span>為什麼降息時，債券價格可能上漲？</span>
+    </div>
+    <div class="topbar-meta">
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progressFill" style="width: 8.33%;"></div>
+      </div>
+      <span id="slideCounter">01 / 12</span>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+
+    <!-- SLIDE 01 -->
+    <section class="slide active" data-slide="1">
+      <div class="slide-header">
+        <div class="slide-kicker">SECTION 01 · EXECUTIVE THESIS</div>
+        <h2 class="slide-title">為什麼降息時，債券價格「可能」上漲？</h2>
+      </div>
+      <div class="slide-body">
+        <div class="cover-hero">
+          <span class="badge">FIXED INCOME ANALYTICS BRIEFING</span>
+          <h1>從折現定價、存續期間到貨幣政策傳導</h1>
+          <p class="cover-sub">對象：具備基礎財金與總體經濟概念之大學生、金融實習生與新鮮人｜核心素材：SEC Investor.gov、FINRA、Federal Reserve、台灣央行、櫃買中心</p>
+        </div>
+        <div class="grid-2">
+          <div class="card card-accent">
+            <h3>研究核心命題</h3>
+            <p><strong>市場殖利率下降</strong>確實會推升固定利率債券的理論與次級市場價格 <span class="cite">[SEC Investor Bulletin]</span>；但「央行調降政策利率」與「所有債券價格齊漲」之間，仍存在<strong>長端實質風險溢酬</strong> <span class="cite">[Fed FEDS Notes, 2026]</span> 與<strong>商品契約條款限制</strong> <span class="cite">[FINRA / SEC / TPEx]</span>。</p>
+          </div>
+          <div class="card card-cream">
+            <h3>四階段分析架構</h3>
+            <ol>
+              <li>現金流與殖利率指標（Coupon Rate / Current Yield / YTM）</li>
+              <li>折現定價機制與 Price–Yield 凸性曲線（含互動式模型）</li>
+              <li>存續期間（Duration）與利率風險結構差異</li>
+              <li>央行政策傳導與「降息未必全漲」的四類實證情境</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>來源：<code>wiki/concepts/bond-basics.md</code>、<code>wiki/mechanisms/why-rate-cuts-may-not-lift-all-bonds.md</code></span>
+        <span>Slide 01</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 02 -->
+    <section class="slide" data-slide="2">
+      <div class="slide-header">
+        <div class="slide-kicker">SECTION 02 · BOND BASICS &amp; CASH FLOWS</div>
+        <h2 class="slide-title">債券本質與現金流結構（Bond Basics &amp; Cash Flows）</h2>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2-wide">
+          <div class="card">
+            <h3>債務憑證（IOU）與四大要素</h3>
+            <ul>
+              <li><strong>契約本質</strong>：投資人借出資金予政府或企業，發行人承諾定期給付票息（多為半年一次），於到期日（Maturity Date）償還面額本金（Par / Face Value）<span class="cite">[SEC FAQs]</span>。</li>
+              <li><strong>商品光譜</strong>：美國公債（T-Bills / Notes / Bonds / TIPS）、市政債與投資級／非投資級公司債 <span class="cite">[SEC FAQs]</span>；台灣則含中央登錄公債與公司／金融債（固定或浮動利率），於櫃買中心等殖成交系統或營業處所交易 <span class="cite">[TPEx]</span>。</li>
+              <li><strong>五大主要風險</strong>：利率風險、信用風險、通膨風險、流動性風險與提前贖回風險（Call Risk）<span class="cite">[SEC FAQs]</span>。</li>
+            </ul>
+          </div>
+          <div class="svg-panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="font-size:14px;color:var(--navy);">固定利率債券現金流時間軸</strong>
+              <span class="badge">教學設計範例（$1,000 面額 / 3% / 5Y）</span>
+            </div>
+            <svg viewBox="0 0 520 215" style="width:100%;height:auto;" aria-label="債券現金流示意圖">
+              <line x1="35" y1="145" x2="500" y2="145" stroke="#0F2342" stroke-width="2.5"/>
+              <!-- t=0 outflow -->
+              <line x1="60" y1="145" x2="60" y2="190" stroke="#9B2C2C" stroke-width="4"/>
+              <text x="60" y="206" text-anchor="middle" font-size="11" font-weight="700" fill="#9B2C2C">-$1,000 買進</text>
+              <text x="60" y="135" text-anchor="middle" font-size="11" fill="#556274">t=0</text>
+              <!-- t=1..4 coupons -->
+              <g fill="#B69148">
+                <rect x="125" y="110" width="16" height="35" rx="2"/>
+                <rect x="195" y="110" width="16" height="35" rx="2"/>
+                <rect x="265" y="110" width="16" height="35" rx="2"/>
+                <rect x="335" y="110" width="16" height="35" rx="2"/>
+              </g>
+              <g font-size="11" font-weight="600" fill="#8C6A28" text-anchor="middle">
+                <text x="133" y="103">+$30</text><text x="133" y="162" fill="#556274">Y1</text>
+                <text x="203" y="103">+$30</text><text x="203" y="162" fill="#556274">Y2</text>
+                <text x="273" y="103">+$30</text><text x="273" y="162" fill="#556274">Y3</text>
+                <text x="343" y="103">+$30</text><text x="343" y="162" fill="#556274">Y4</text>
+              </g>
+              <!-- t=5 principal + coupon -->
+              <rect x="405" y="34" width="20" height="82" rx="2" fill="#0F2342"/>
+              <rect x="405" y="116" width="20" height="29" rx="2" fill="#B69148"/>
+              <text x="415" y="24" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F2342">+$1,030</text>
+              <text x="433" y="78" text-anchor="start" font-size="10.5" fill="#0F2342">面額 $1,000</text>
+              <text x="433" y="134" text-anchor="start" font-size="10.5" fill="#8C6A28">末期票息 $30</text>
+              <text x="415" y="162" text-anchor="middle" font-size="11" font-weight="700" fill="#0F2342">Y5 到期</text>
+            </svg>
+            <p class="cite">註：實務上美國公債與多數公司債多為每半年付息一次；上圖以年度簡化呈現現金流結構。</p>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>來源：<code>wiki/concepts/bond-basics.md</code>、<code>wiki/concepts/taiwan-bond-market-basics.md</code></span>
+        <span>Slide 02</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 03 -->
+    <section class="slide" data-slide="3">
+      <div class="slide-header">
+        <div class="slide-kicker">SECTION 03 · YIELD METRICS COMPARISON</div>
+        <h2 class="slide-title">票面利率、當期殖利率與到期殖利率（Coupon Rate vs. Yield vs. YTM）</h2>
+      </div>
+      <div class="slide-body">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:22%;">指標名稱</th>
+              <th style="width:32%;">計算基準</th>
+              <th style="width:16%;">隨市價變動</th>
+              <th style="width:30%;">投資分析核心意義</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>票面利率<br><span class="cite">Coupon Rate</span></strong></td>
+              <td>年票息 ÷ <strong>債券面額</strong> <span class="cite">[SEC]</span></td>
+              <td>固定不變</td>
+              <td>決定每年契約約定領取之固定現金票息</td>
+            </tr>
+            <tr>
+              <td><strong>當期殖利率<br><span class="cite">Current Yield</span></strong></td>
+              <td>年票息 ÷ <strong>目前市價</strong> <span class="cite">[FINRA]</span></td>
+              <td>反向變動</td>
+              <td>衡量按今日成交價買進之即時現金配息率</td>
+            </tr>
+            <tr>
+              <td><strong>到期殖利率<br><span class="cite">Yield to Maturity, YTM</span></strong></td>
+              <td>使未來全部現金流折現值等於<strong>目前市價</strong>之折現率 <span class="cite">[FINRA]</span></td>
+              <td>反向變動</td>
+              <td>涵蓋票息與折溢價價差，為持有至到期之事前年化報酬估算</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="grid-2">
+          <div class="card card-accent">
+            <h3>FINRA 官方數字對照</h3>
+            <p>面額 $1,000、年息 $45 債券於平價（100）買進時，票面利率與當期殖利率皆為 <strong>4.5%</strong>；若債價漲至 103（$1,030），新買家之當期殖利率隨即降至 <strong>4.37%</strong> <span class="cite">[FINRA Yield &amp; Return]</span>。</p>
+          </div>
+          <div class="card card-cream">
+            <h3>口徑界線：YTM 假設與實質報酬</h3>
+            <p>YTM 假設準時付息且每期票息以相同殖利率再投資，未扣稅費，故僅為<strong>事前估算值</strong>（不同於事後 Total Return）；評估購買力須看<strong>實質報酬率</strong>（如名目 5% − 通膨 3% = 2%）<span class="cite">[FINRA]</span>。</p>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>來源：<code>wiki/concepts/yield-to-maturity.md</code>、<code>wiki/comparisons/coupon-rate-vs-yield.md</code></span>
+        <span>Slide 03</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 04 -->
+    <section class="slide" data-slide="4">
+      <div class="slide-header">
+        <div class="slide-kicker">SECTION 04 · INVERSE PRICING MECHANISM</div>
+        <h2 class="slide-title">價格與殖利率的反向定價機制（Inverse Relationship）</h2>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="svg-panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="font-size:14px;color:var(--navy);">SEC 翹翹板效應（Seesaw Effect）</strong>
+              <span class="badge badge-navy">SEC Investor Bulletin</span>
+            </div>
+            <svg viewBox="0 0 480 215" style="width:100%;height:auto;" aria-label="債券價格與市場利率翹翹板示意圖">
+              <!-- Fulcrum -->
+              <polygon points="240,128 212,182 268,182" fill="#0F2342"/>
+              <rect x="175" y="182" width="130" height="8" rx="2" fill="#8C6A28"/>
+              <!-- Tilted beam: left down (yield down), right up (price up) -->
+              <line x1="65" y1="152" x2="415" y2="92" stroke="#1B365D" stroke-width="7" stroke-linecap="round"/>
+              <!-- Left weight: Market Yield down -->
+              <rect x="40" y="96" width="142" height="50" rx="6" fill="#EBF5F0" stroke="#1E6B52" stroke-width="2"/>
+              <text x="111" y="117" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1E6B52">市場利率 / YTM ↓</text>
+              <text x="111" y="136" text-anchor="middle" font-size="11.5" fill="#1A2433">新債僅配 2% 票息</text>
+              <!-- Right weight: Existing Bond Price up -->
+              <rect x="298" y="34" width="146" height="52" rx="6" fill="#F3EAD6" stroke="#8C6A28" stroke-width="2"/>
+              <text x="371" y="56" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F2342">既有債券價格 ↑</text>
+              <text x="371" y="75" text-anchor="middle" font-size="11.5" fill="#1A2433">舊債 3% 票息具溢價優勢</text>
+              <text x="240" y="207" text-anchor="middle" font-size="11.5" font-weight="600" fill="#556274">固定票息鎖定不變 → 市場必須透過「價格調整」拉齊新舊債報酬率</text>
+            </svg>
+          </div>
+          <div class="card">
+            <h3>次級市場競爭定價邏輯</h3>
+            <ol>
+              <li><strong>票息鎖定優勢</strong>：既有債券維持 3% 固定票息；當市場利率降至 2% 時，新發行同類債券僅提供 2%，舊債在二手市場相對更搶手 <span class="cite">[SEC / FINRA]</span>。</li>
+              <li><strong>價格溢價推升</strong>：賣家要求高於面額的溢價成交，導致債券市價上漲 <span class="cite">[SEC]</span>。</li>
+              <li><strong>YTM 收斂均衡</strong>：新買家以高於面額的價格買進後，到期只領回面額，換算後之 <strong>YTM 收斂至 2%</strong> 市場水準 <span class="cite">[SEC]</span>。</li>
+            </ol>
+            <div class="formula-box" style="font-family:var(--font-sans);font-size:12.5px;">
+              敏感度雙因子：到期年限越長、票面利率越低 → 相同利率變動下價格波動幅度越大 <span class="cite">[SEC]</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>來源：<code>wiki/mechanisms/bond-price-yield-inverse.md</code></span>
+        <span>Slide 04</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 05: INTERACTIVE PRICE-YIELD CURVES -->
+    <section class="slide" data-slide="5">
+      <div class="slide-header">
+        <div class="slide-kicker">SECTION 05 · EMPIRICAL BENCHMARK &amp; INTERACTIVE DCF MODEL</div>
+        <h2 class="slide-title">債券定價實證與 Price–Yield Curves 互動分析</h2>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2-wide">
+          <!-- Left: Controls + Table + Formula -->
+          <div style="display:flex;flex-direction:column;gap:9px;">
+            <div class="controls-row">
+              <div class="slider-group">
+                <label for="couponSlider">
+                  <span>票面利率 (c)</span>
+                  <span id="couponVal" style="font-family:var(--font-mono);color:var(--gold-dark);">3.00%</span>
+                </label>
+                <input type="range" id="couponSlider" min="0" max="8" step="0.5" value="3.0" />
+              </div>
+              <div class="slider-group">
+                <label for="yieldSlider">
+                  <span>市場殖利率 (y)</span>
+                  <span id="yieldVal" style="font-family:var(--font-mono);color:var(--navy);">2.00%</span>
+                </label>
+                <input type="range" id="yieldSlider" min="0.5" max="8" step="0.25" value="2.0" />
+              </div>
+            </div>
+
+            <div class="preset-row">
+              <span class="badge">教學試算模型</span>
+              <button type="button" class="preset-btn" data-c="3" data-y="2">降息情境 (c=3%, y=2%)</button>
+              <button type="button" class="preset-btn" data-c="3" data-y="3">平價基準 (c=3%, y=3%)</button>
+              <button type="button" class="preset-btn" data-c="3" data-y="4">升息情境 (c=3%, y=4%)</button>
+            </div>
+
+            <table>
+              <thead>
+                <tr>
+                  <th>到期年限</th>
+                  <th class="num">理論價格 ($)</th>
+                  <th class="num">溢折價 (%)</th>
+                  <th class="num">修正存續期間 (年)</th>
+                </tr>
+              </thead>
+              <tbody id="pricingTableBody"></tbody>
+            </table>
+
+            <div class="card card-cream" style="padding:9px 12px;gap:4px;">
+              <div style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--navy);">
+                公式：P = &Sigma;<sub>t=1..2N</sub> [ (F &middot; c / 2) / (1 + y / 2)<sup>t</sup> ] + F / (1 + y / 2)<sup>2N</sup>
+              </div>
+              <p style="font-size:11.5px;line-height:1.4;color:var(--muted);">
+                <strong>假設與單位</strong>：面額 F = $1,000、半年付息、水平殖利率曲線、無選擇權（單位：美元 $、年化 %、年期 年）。<br>
+                <strong>SEC 官方數據驗證</strong> <span class="cite">[SEC Investor Bulletin]</span>：3% 票面利率 10Y 公債（剩 9Y）於 y=2% 時市價 <strong>$1,082（+8.2%）</strong>；於 y=4% 時跌至 <strong>$925（-7.5%）</strong>（本公式驗算為 $1,081.99 與 $925.04）。
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: Dynamic SVG Price-Yield Curves -->
+          <div class="svg-panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+              <strong style="font-size:13.5px;color:var(--navy);">Price–Yield Curves（2Y / 5Y / 10Y / 30Y）</strong>
+              <div style="display:flex;gap:10px;font-size:11px;font-weight:600;">
+                <span style="color:#64748B;">● 2Y</span>
+                <span style="color:#2B6CB0;">● 5Y</span>
+                <span style="color:#B69148;">● 10Y</span>
+                <span style="color:#0F2342;">● 30Y</span>
+              </div>
+            </div>
+            <svg id="pyChart" viewBox="0 0 540 330" style="width:100%;height:auto;" aria-label="多天期債券 Price-Yield 曲線圖"></svg>
+            <div style="font-size:11px;color:var(--muted);display:flex;justify-content:space-between;">
+              <span>橫軸：市場殖利率 y (0.5% – 8.0%)｜縱軸：理論價格 ($)</span>
+              <span>向下凸出（正凸性）：降息漲幅 &gt; 等幅升息跌幅</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>來源：<code>wiki/examples/sec-rate-change-pricing-example.md</code>、<code>wiki/mechanisms/bond-price-yield-inverse.md</code></span>
+        <span>Slide 05</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 06 -->
+    <section class="slide" data-slide="6">
+      <div class="slide-header">
+        <div class="slide-kicker">SECTION 06 · DURATION &amp; SENSITIVITY</div>
+        <h2 class="slide-title">存續期間（Duration）：量化利率敏感度與三種口徑</h2>
+      </div>
+      <div class="slide-body">
+        <div class="formula-box">
+          一階線性近似公式： &Delta;P / P &approx; &minus; Duration &times; &Delta;y &nbsp;&nbsp;|&nbsp;&nbsp; 殖利率每變動 1%，債價約反向變動 Duration % <span class="cite">[FINRA]</span>
+        </div>
+        <div class="grid-3">
+          <div class="card card-accent">
+            <h3>Macaulay Duration</h3>
+            <p>計算債券的基礎存續期間，即收回所有現金流之加權平均時間（年）<span class="cite">[FINRA Duration Alert]</span>。</p>
+          </div>
+          <div class="card card-accent">
+            <h3>Modified Duration</h3>
+            <p>修改自麥考利存續期間，<strong>直接衡量債券價格對殖利率變動的百分比敏感度</strong> <span class="cite">[FINRA Duration Alert]</span>。</p>
+          </div>
+          <div class="card card-accent">
+            <h3>Effective Duration</h3>
+            <p>適用於含提前贖回權或房貸轉貸等「現金流會隨利率改變」之債券 <span class="cite">[FINRA Duration Alert]</span>。</p>
+          </div>
+        </div>
+        <div class="svg-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <strong style="font-size:13.5px;color:var(--navy);">FINRA / Fitch 官方利率敏感度實證比較</strong>
+            <span class="badge badge-navy">FINRA Investor Alert</span>
+          </div>
+          <svg viewBox="0 0 880 142" style="width:100%;height:auto;" aria-label="存續期間敏感度實證條形圖">
+            <!-- Row 1 -->
+            <text x="8" y="26" font-size="12" font-weight="600" fill="#1A2433">短天期債券基金 (Duration = 2Y, &Delta;y = &plusmn;1%)</text>
+            <rect x="370" y="13" width="32" height="18" rx="2" fill="#B69148"/>
+            <text x="410" y="26" font-size="12" font-weight="700" fill="#0F2342">&plusmn;2% 淨值變動</text>
+            <!-- Row 2 -->
+            <text x="8" y="60" font-size="12" font-weight="600" fill="#1A2433">長天期債券基金 (Duration = 10Y, &Delta;y = &plusmn;1%)</text>
+            <rect x="370" y="47" width="160" height="18" rx="2" fill="#0F2342"/>
+            <text x="538" y="60" font-size="12" font-weight="700" fill="#0F2342">&plusmn;10% 淨值變動</text>
+            <!-- Row 3 -->
+            <text x="8" y="94" font-size="12" font-weight="600" fill="#1A2433">Fitch 10Y BBB 公司債 (3.5%, Dur=8.4, 升息 +2%)</text>
+            <rect x="370" y="81" width="240" height="18" rx="2" fill="#9B2C2C"/>
+            <text x="618" y="94" font-size="12" font-weight="700" fill="#9B2C2C">-15% 市價跌幅</text>
+            <!-- Row 4 -->
+            <text x="8" y="128" font-size="12" font-weight="600" fill="#1A2433">Fitch 30Y BBB 公司債 (4.5%, Dur=14.5, 升息 +2%)</text>
+            <rect x="370" y="115" width="416" height="18" rx="2" fill="#741E1E"/>
+            <text x="794" y="128" font-size="12" font-weight="700" fill="#741E1E">-26% 市價跌幅</text>
+          </svg>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>來源：<code>wiki/concepts/duration.md</code>、<code>wiki/examples/duration-price-sensitivity-examples.md</code></span>
+        <span>Slide 06</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 07 -->
+    <section class="slide" data-slide="7">
+      <div class="slide-header">
+        <div class="slide-kicker">SECTION 07 · MATURITY VS. DURATION &amp; HOLDING MODES</div>
+        <h2 class="slide-title">到期年限 &ne; 存續期間與利率風險實戰結構</h2>
+      </div>
+      <div class="slide-body">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:20%;">比較維度</th>
+              <th style="width:27%;">單一債券（持有至到期）</th>
+              <th style="width:26%;">單一債券（提前賣出）</th>
+              <th style="width:27%;">債券基金 / ETF</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>到期還本特性</strong></td>
+              <td>有明確到期日，發行人未違約即領回面額 <span class="cite">[SEC]</span></td>
+              <td>須依當時次級市場利率折溢價成交 <span class="cite">[FINRA]</span></td>
+              <td>多數債券基金／ETF 沒有單一到期日 <span class="badge">教學設計範例</span></td>
+            </tr>
+            <tr>
+              <td><strong>利率波動影響</strong></td>
+              <td>中途市價起伏不影響最終約定本息 <span class="cite">[FINRA]</span></td>
+              <td>利率上升直接面臨資本損失 <span class="cite">[SEC]</span></td>
+              <td>主要持長債之基金於升息時淨值可能顯著下跌 <span class="cite">[FINRA]</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="grid-2">
+          <div class="card card-accent">
+            <h3>到期年限 vs. 存續期間</h3>
+            <p>對固定配息債券而言，到期年限通常大於存續期間 <span class="badge">教學設計範例</span>（如 10 年期 3.5% 公司債 Duration 為 8.4；30 年期 4.5% 為 14.5）<span class="cite">[FINRA Duration Alert]</span>；一般而言票面利率越高，存續期間越低 <span class="cite">[FINRA]</span>。</p>
+          </div>
+          <div class="card card-cream">
+            <h3>公債擔保界線與低存續期間提醒</h3>
+            <p>美國政府公債雖保證準時付息與到期還本，但<strong>不保證到期前市價</strong> <span class="cite">[SEC]</span>；選擇低 Duration 僅能降低利率風險，仍須面對違約、通膨、提前贖回 <span class="cite">[FINRA]</span> 與流動性風險 <span class="cite">[SEC FAQs]</span>。</p>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>來源：<code>wiki/comparisons/maturity-vs-duration.md</code>、<code>wiki/concepts/interest-rate-risk.md</code></span>
+        <span>Slide 07</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 08 -->
+    <section class="slide" data-slide="8">
+      <div class="slide-header">
+        <div class="slide-kicker">SECTION 08 · MONETARY POLICY TRANSMISSION</div>
+        <h2 class="slide-title">央行升降息政策與債券市場傳導機制</h2>
+      </div>
+      <div class="slide-body">
+        <div class="svg-panel">
+          <svg viewBox="0 0 880 120" style="width:100%;height:auto;" aria-label="央行貨幣政策傳導鏈">
+            <rect x="10" y="18" width="235" height="84" rx="6" fill="#0F2342"/>
+            <text x="127" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="#E7D2A2">1. 央行政策利率調整</text>
+            <text x="127" y="66" text-anchor="middle" font-size="11.5" fill="#FAF8F3">Fed：調整 IORB 引導聯邦資金利率</text>
+            <text x="127" y="84" text-anchor="middle" font-size="11.5" fill="#FAF8F3">CBC：重貼現率與定期存單利率</text>
+
+            <line x1="250" y1="60" x2="305" y2="60" stroke="#B69148" stroke-width="3"/>
+            <polygon points="313,60 302,54 302,66" fill="#B69148"/>
+
+            <rect x="318" y="18" width="245" height="84" rx="6" fill="#FAF8F3" stroke="#0F2342" stroke-width="2"/>
+            <text x="440" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="#0F2342">2. 短天期市場迅速反映</text>
+            <text x="440" y="66" text-anchor="middle" font-size="11.5" fill="#1A2433">商業本票、美國國庫券 (T-Bills)</text>
+            <text x="440" y="84" text-anchor="middle" font-size="11.5" fill="#1A2433">浮動利率貸款、貨幣市場短率</text>
+
+            <line x1="568" y1="60" x2="623" y2="60" stroke="#B69148" stroke-width="3" stroke-dasharray="5,3"/>
+            <polygon points="631,60 620,54 620,66" fill="#B69148"/>
+
+            <rect x="636" y="18" width="234" height="84" rx="6" fill="#F3EAD6" stroke="#8C6A28" stroke-width="2"/>
+            <text x="753" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="#0F2342">3. 長天期殖利率間接傳導</text>
+            <text x="753" y="66" text-anchor="middle" font-size="11.5" fill="#1A2433">取決於未來政策路徑與經濟預期</text>
+            <text x="753" y="84" text-anchor="middle" font-size="11.5" fill="#8C6A28">亦受前瞻指引與 QE 購債影響</text>
+          </svg>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>美國聯準會（Fed / FOMC）</h3>
+            <p>依雙重使命追求充分就業與 2% PCE 通膨目標，藉由調整給付給銀行的準備金餘額利率（IORB）引導聯邦資金利率；溝通前瞻指引（Forward Guidance）與大規模資產購買（QE）可直接壓低長債殖利率 <span class="cite">[Fed Monetary Policy]</span>。</p>
+          </div>
+          <div class="card">
+            <h3>台灣央行（CBC）與殖利率曲線</h3>
+            <p>台灣銀行體系資金充裕，央行主要透過每日發行 7 天至 2 年期存單沖銷資金，存單利率隨<strong>重貼現率</strong>調整以引導短率，另以債票券附買回／買斷調節流動性 <span class="cite">[CBC]</span>。公債殖利率曲線通常正斜率，10 年期美債為房貸利率基準 <span class="cite">[FINRA]</span>。</p>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>來源：<code>wiki/mechanisms/central-bank-monetary-policy.md</code>、<code>wiki/concepts/yield-to-maturity.md</code></span>
+        <span>Slide 08</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 09 -->
+    <section class="slide" data-slide="9">
+      <div class="slide-header">
+        <div class="slide-kicker">SECTION 09 · TERM PREMIUM &amp; MACRO REALITY</div>
+        <h2 class="slide-title">降息不一定全漲（一）：短端政策利率 vs. 長端遠期風險溢酬</h2>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card card-navy">
+            <h3>聯準會實證背離（FEDS Notes, 2026）</h3>
+            <ul>
+              <li>儘管 FOMC 累計降息 <strong>175 個基點（1.75%）</strong>，美國 10 年期公債殖利率在過去一年半仍維持在 <strong>4% 以上</strong> <span class="cite" style="color:#D4B878;">[Fed FEDS Notes, 2026]</span>。</li>
+              <li>過去 50 年 10 年期公債殖利率年度變動超過 <strong>80%</strong> 可由 9–10 年遠期利率解釋；而遠期利率近數年大幅上行 <span class="cite" style="color:#D4B878;">[Fed FEDS Notes, 2026]</span>。</li>
+            </ul>
+          </div>
+          <div class="card card-cream">
+            <h3>預期已提前定價（Expectations Channel）</h3>
+            <p>長天期債券殖利率主要取決於市場對<strong>未來政策路徑與整體經濟前景的預期</strong> <span class="cite">[Fed Monetary Policy]</span>；若市場早已反映降息，或上修未來經濟與利率路徑，長端殖利率便未必隨當下政策降息而走低 <span class="cite">[Fed]</span>。</p>
+          </div>
+        </div>
+        <div class="formula-box">
+          遠期名目公債利率四因子拆解： far fwd rate = E[&pi;] + prem[&pi;] + E[r<sup>f</sup>] + prem[r<sup>f</sup>] <span class="cite">[Fed FEDS Notes, 2026]</span>
+        </div>
+        <div class="grid-4">
+          <div class="card"><h3>E[&pi;]</h3><p>遠期預期通膨率（近數年相對穩定於 2% 附近）<span class="cite">[Fed 2026]</span></p></div>
+          <div class="card"><h3>prem[&pi;]</h3><p>遠期通膨風險溢酬（無顯著上升證據）<span class="cite">[Fed 2026]</span></p></div>
+          <div class="card"><h3>E[r<sup>f</sup>]</h3><p>遠期預期實質短率（僅溫和微升）<span class="cite">[Fed 2026]</span></p></div>
+          <div class="card card-accent"><h3>prem[r<sup>f</sup>] <strong>&uarr;~200 bps</strong></h3><p><strong>實質風險溢酬大增</strong>：受不利供給衝擊風險與 CBO 預估十年內公債佔 GDP 近 <strong>120%</strong> 之赤字疑慮推升 <span class="cite">[Fed 2026]</span></p></div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>來源：<code>wiki/mechanisms/why-rate-cuts-may-not-lift-all-bonds.md</code></span>
+        <span>Slide 09</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 10 -->
+    <section class="slide" data-slide="10">
+      <div class="slide-header">
+        <div class="slide-kicker">SECTION 10 · CONTRACTUAL &amp; CONVEXITY CONSTRAINTS</div>
+        <h2 class="slide-title">降息不一定全漲（二）：商品條款與負凸性限制</h2>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card card-accent">
+            <h3>1. 浮動利率債券<br><span class="cite">Floating-Rate Bonds</span></h3>
+            <ul>
+              <li>票面利率依事先約定市場指標定期重設下調 <span class="cite">[TPEx 公司債簡介]</span>。</li>
+              <li>因定期重設利率，其<strong>存續期間遠短於</strong>同天期固定利率債券，降息時幾乎不具資本利得空間 <span class="cite">[FINRA Duration Alert]</span>。</li>
+            </ul>
+          </div>
+          <div class="card card-accent">
+            <h3>2. 可提前贖回債券<br><span class="cite">Callable Bonds</span></h3>
+            <ul>
+              <li>當市場利率下降時，發行人可能啟動贖回權買回舊債，並改發較低利率新債（類似屋主轉貸）<span class="cite">[SEC FAQs]</span>。</li>
+              <li>價格上漲空間受限於贖回條款上限 <span class="cite">[SEC / FINRA]</span>。</li>
+            </ul>
+          </div>
+          <div class="card card-accent">
+            <h3>3. 房貸抵押證券<br><span class="cite">RMBS 負凸性效應</span></h3>
+            <ul>
+              <li>市場利率下滑時，屋主可能加速提前轉貸還款（Refinance）<span class="cite">[FINRA Duration Alert]</span>。</li>
+              <li>高息貸款現金流提早流失，導致債券價格漲幅不如線性存續期間預期（凸性效應）<span class="cite">[FINRA]</span>。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card card-cream">
+          <h3>實務分析工具對策</h3>
+          <p>面對含有選擇權或提前還款條款之固定收益商品，應檢視考慮現金流變化的 <strong>Effective Duration</strong> <span class="cite">[FINRA Duration Alert]</span>，並同步比較到期殖利率（YTM）與贖回殖利率（YTC），取較保守的<strong>最差殖利率（Yield to Worst, YTW）</strong>作為報酬下限參考 <span class="cite">[FINRA Yield &amp; Return]</span>。</p>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>來源：<code>wiki/mechanisms/why-rate-cuts-may-not-lift-all-bonds.md</code>、<code>wiki/concepts/taiwan-bond-market-basics.md</code>、<code>wiki/concepts/yield-to-maturity.md</code></span>
+        <span>Slide 10</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 11 -->
+    <section class="slide" data-slide="11">
+      <div class="slide-header">
+        <div class="slide-kicker">SECTION 11 · MYTHS &amp; RISK BOUNDARIES</div>
+        <h2 class="slide-title">固定收益實務四大常見誤區澄清（Common Myths）</h2>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card">
+            <span class="badge" style="background:var(--neg-bg);color:var(--neg);border-color:#E7B8B8;">誤區 1｜央行降息 → 長債必漲</span>
+            <p><strong>事實</strong>：政策利率調整迅速反映於短率，長端利率則取決於未來政策路徑預期 <span class="cite">[Fed Monetary Policy]</span> 與遠期實質風險溢酬；FOMC 降息 175 bps 期間 10 年期美債殖利率仍高於 4% <span class="cite">[Fed 2026]</span>。</p>
+          </div>
+          <div class="card">
+            <span class="badge" style="background:var(--neg-bg);color:var(--neg);border-color:#E7B8B8;">誤區 2｜政府公債有擔保 → 不會虧錢</span>
+            <p><strong>事實</strong>：政府擔保準時付息與到期還本，但<strong>不保證到期前在次級市場賣出的價格</strong>；若於升息後提前賣出仍會產生資本損失 <span class="cite">[SEC Investor Bulletin]</span>。</p>
+          </div>
+          <div class="card">
+            <span class="badge" style="background:var(--neg-bg);color:var(--neg);border-color:#E7B8B8;">誤區 3｜低存續期間 → 無風險投資</span>
+            <p><strong>事實</strong>：低 Duration 僅能壓低利率風險，債券與債券基金依然暴露在違約、通膨、提前贖回 <span class="cite">[FINRA Duration Alert]</span> 與流動性風險下 <span class="cite">[SEC FAQs]</span>。</p>
+          </div>
+          <div class="card">
+            <span class="badge" style="background:var(--neg-bg);color:var(--neg);border-color:#E7B8B8;">誤區 4｜票面利率 4.5% → 年化報酬 4.5%</span>
+            <p><strong>事實</strong>：溢價（103）買進會將當期殖利率拉低至 4.37% 並降低 YTM；考量購買力時，實質報酬率尚須扣除通膨率與交易費用 <span class="cite">[FINRA Yield &amp; Return]</span>。</p>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>來源：<code>wiki/myths/common-bond-myths.md</code>、<code>wiki/concepts/interest-rate-risk.md</code></span>
+        <span>Slide 11</span>
+      </footer>
+    </section>
+
+    <!-- SLIDE 12 -->
+    <section class="slide" data-slide="12">
+      <div class="slide-header">
+        <div class="slide-kicker">SECTION 12 · ANALYTICAL CHECKLIST &amp; SOURCE MAP</div>
+        <h2 class="slide-title">分析架構總結與知識溯源（Takeaways &amp; Source Map）</h2>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card card-navy">
+            <h3>Step 1｜確認商品結構</h3>
+            <p>固定票面利率且無提前贖回（Call）條款，才具備完整降息資本利得空間 <span class="cite" style="color:#D4B878;">[SEC FAQs / FINRA]</span>。</p>
+          </div>
+          <div class="card card-navy">
+            <h3>Step 2｜追蹤目標天期殖利率</h3>
+            <p>政策降息不等於長端殖利率必降，須同步檢視未來政策路徑預期 <span class="cite" style="color:#D4B878;">[Fed]</span> 與實質風險溢酬 <span class="cite" style="color:#D4B878;">[Fed 2026]</span>。</p>
+          </div>
+          <div class="card card-navy">
+            <h3>Step 3｜量化價格彈性</h3>
+            <p>以 Modified Duration 估算一階變動（&Delta;P/P &approx; &minus;D<sub>mod</sub> &times; &Delta;y），並留意正／負凸性修正 <span class="cite" style="color:#D4B878;">[FINRA]</span>。</p>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>權威機構（Tier 1）</th>
+              <th>納入之核心知識文件</th>
+              <th>對應 Wiki 頁面對照</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>SEC Investor.gov</strong></td>
+              <td>Bonds - FAQs；Fixed Income Investments Bulletin <span class="cite">[raw/sec-*.md]</span></td>
+              <td><code>bond-basics.md</code>、<code>bond-price-yield-inverse.md</code>、<code>sec-rate-change-pricing-example.md</code></td>
+            </tr>
+            <tr>
+              <td><strong>FINRA</strong></td>
+              <td>Bond Yield &amp; Return；Duration Alerts <span class="cite">[raw/finra-*.md]</span></td>
+              <td><code>yield-to-maturity.md</code>、<code>duration.md</code>、<code>coupon-rate-vs-yield.md</code>、<code>maturity-vs-duration.md</code></td>
+            </tr>
+            <tr>
+              <td><strong>Federal Reserve Board</strong></td>
+              <td>Monetary Policy Goals；FEDS Notes (2026) <span class="cite">[raw/fed-*.md]</span></td>
+              <td><code>central-bank-monetary-policy.md</code>、<code>why-rate-cuts-may-not-lift-all-bonds.md</code></td>
+            </tr>
+            <tr>
+              <td><strong>台灣央行 / 櫃買中心</strong></td>
+              <td>公開市場操作說明；公債／公司債簡介 <span class="cite">[raw/cbc-*.md, tpex-*.md]</span></td>
+              <td><code>taiwan-bond-market-basics.md</code>、<code>central-bank-monetary-policy.md</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide-footer">
+        <span>來源：<code>wiki/concepts/duration.md</code>、<code>wiki/mechanisms/why-rate-cuts-may-not-lift-all-bonds.md</code></span>
+        <span>Slide 12</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <nav class="bottombar" aria-label="簡報翻頁控制">
+    <div class="nav-controls">
+      <button type="button" class="nav-btn" id="prevBtn">&larr; 上一頁</button>
+      <button type="button" class="nav-btn primary" id="nextBtn">下一頁 &rarr;</button>
+    </div>
+    <div class="dots" id="dotsContainer" aria-label="快速跳頁"></div>
+    <span class="kbd-hint">鍵盤支援：&larr; / &rarr; 翻頁 · Home / End 首尾頁</span>
+  </nav>
+</div>
+
+<script>
+(function () {
+  const slides = Array.from(document.querySelectorAll("section.slide"));
+  const total = slides.length;
+  let current = 0;
+
+  const prevBtn = document.getElementById("prevBtn");
+  const nextBtn = document.getElementById("nextBtn");
+  const counterEl = document.getElementById("slideCounter");
+  const progressEl = document.getElementById("progressFill");
+  const dotsEl = document.getElementById("dotsContainer");
+
+  slides.forEach((_, idx) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = "dot" + (idx === 0 ? " active" : "");
+    dot.setAttribute("aria-label", "前往第 " + (idx + 1) + " 頁");
+    dot.addEventListener("click", () => goTo(idx));
+    dotsEl.appendChild(dot);
+  });
+  const dots = Array.from(dotsEl.querySelectorAll(".dot"));
+
+  function goTo(idx) {
+    if (idx < 0 || idx >= total) return;
+    slides[current].classList.remove("active");
+    dots[current].classList.remove("active");
+    current = idx;
+    slides[current].classList.add("active");
+    dots[current].classList.add("active");
+    counterEl.textContent = String(current + 1).padStart(2, "0") + " / " + String(total).padStart(2, "0");
+    progressEl.style.width = ((current + 1) / total) * 100 + "%";
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+  }
+
+  prevBtn.addEventListener("click", () => goTo(current - 1));
+  nextBtn.addEventListener("click", () => goTo(current + 1));
+
+  document.addEventListener("keydown", (e) => {
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) {
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") return;
+    }
+    if (e.key === "ArrowRight" || e.key === "PageDown") {
+      e.preventDefault();
+      goTo(current + 1);
+    } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+      e.preventDefault();
+      goTo(current - 1);
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      goTo(0);
+    } else if (e.key === "End") {
+      e.preventDefault();
+      goTo(total - 1);
+    }
+  });
+
+  // Slide 05 Interactive Bond Pricing & Price-Yield Curves
+  const FACE = 1000;
+  const TENORS = [
+    { years: 2, label: "2 年期", color: "#64748B" },
+    { years: 5, label: "5 年期", color: "#2B6CB0" },
+    { years: 10, label: "10 年期", color: "#B69148" },
+    { years: 30, label: "30 年期", color: "#0F2342" }
+  ];
+
+  function calcBondPrice(face, couponPct, yieldPct, years) {
+    const c = couponPct / 100;
+    const y = yieldPct / 100;
+    const periods = years * 2;
+    const coupon = (face * c) / 2;
+    const r = y / 2;
+    let pv = 0;
+    for (let t = 1; t <= periods; t++) {
+      pv += coupon / Math.pow(1 + r, t);
+    }
+    pv += face / Math.pow(1 + r, periods);
+    return pv;
+  }
+
+  function calcModDuration(face, couponPct, yieldPct, years) {
+    const c = couponPct / 100;
+    const y = yieldPct / 100;
+    const periods = years * 2;
+    const coupon = (face * c) / 2;
+    const r = y / 2;
+    let pvTotal = 0;
+    let weighted = 0;
+    for (let t = 1; t <= periods; t++) {
+      const cf = t === periods ? coupon + face : coupon;
+      const pv = cf / Math.pow(1 + r, t);
+      pvTotal += pv;
+      weighted += (t / 2) * pv;
+    }
+    return (weighted / pvTotal) / (1 + r);
+  }
+
+  const couponSlider = document.getElementById("couponSlider");
+  const yieldSlider = document.getElementById("yieldSlider");
+  const couponValEl = document.getElementById("couponVal");
+  const yieldValEl = document.getElementById("yieldVal");
+  const tableBody = document.getElementById("pricingTableBody");
+  const svgEl = document.getElementById("pyChart");
+
+  function renderPricingModel() {
+    const c = parseFloat(couponSlider.value);
+    const y = parseFloat(yieldSlider.value);
+    couponValEl.textContent = c.toFixed(2) + "%";
+    yieldValEl.textContent = y.toFixed(2) + "%";
+
+    tableBody.innerHTML = "";
+    TENORS.forEach((tenor) => {
+      const price = calcBondPrice(FACE, c, y, tenor.years);
+      const diffPct = ((price - FACE) / FACE) * 100;
+      const modDur = calcModDuration(FACE, c, y, tenor.years);
+      const cls = diffPct > 0.05 ? "pos" : (diffPct < -0.05 ? "neg" : "");
+      const sign = diffPct > 0 ? "+" : "";
+      const tr = document.createElement("tr");
+      tr.innerHTML =
+        '<td><strong style="color:' + tenor.color + ';">● ' + tenor.label + '</strong></td>' +
+        '<td class="num">$' + price.toFixed(2) + '</td>' +
+        '<td class="num ' + cls + '">' + sign + diffPct.toFixed(2) + '%</td>' +
+        '<td class="num">' + modDur.toFixed(2) + '</td>';
+      tableBody.appendChild(tr);
+    });
+
+    // Draw SVG Price-Yield Curves
+    const W = 540, H = 330;
+    const pad = { l: 56, r: 20, t: 18, b: 38 };
+    const plotW = W - pad.l - pad.r;
+    const plotH = H - pad.t - pad.b;
+    const yMinX = 0.5, yMaxX = 8.0;
+
+    // Sample curves and find clean Y range
+    const curvePoints = {};
+    let maxP = 1400, minP = 400;
+    TENORS.forEach((tenor) => {
+      const pts = [];
+      for (let yi = 0.5; yi <= 8.001; yi += 0.25) {
+        const p = calcBondPrice(FACE, c, yi, tenor.years);
+        pts.push({ y: yi, p });
+        if (p > maxP) maxP = p;
+        if (p < minP) minP = p;
+      }
+      curvePoints[tenor.years] = pts;
+    });
+    const yAxisMin = Math.max(0, Math.floor(minP / 200) * 200);
+    const yAxisMax = Math.ceil(maxP / 200) * 200;
+
+    const mapX = (val) => pad.l + ((val - yMinX) / (yMaxX - yMinX)) * plotW;
+    const mapY = (val) => pad.t + plotH - ((val - yAxisMin) / (yAxisMax - yAxisMin)) * plotH;
+
+    let svgParts = [];
+    // Grid & Y ticks
+    const step = (yAxisMax - yAxisMin) <= 1200 ? 200 : 400;
+    for (let v = yAxisMin; v <= yAxisMax; v += step) {
+      const py = mapY(v).toFixed(1);
+      svgParts.push('<line x1="' + pad.l + '" y1="' + py + '" x2="' + (W - pad.r) + '" y2="' + py + '" stroke="#EAE4D7" stroke-width="1"/>');
+      svgParts.push('<text x="' + (pad.l - 8) + '" y="' + (parseFloat(py) + 4) + '" text-anchor="end" font-size="10.5" fill="#556274">$' + v + '</text>');
+    }
+    // Par $1,000 line
+    if (1000 >= yAxisMin && 1000 <= yAxisMax) {
+      const parY = mapY(1000).toFixed(1);
+      svgParts.push('<line x1="' + pad.l + '" y1="' + parY + '" x2="' + (W - pad.r) + '" y2="' + parY + '" stroke="#8C6A28" stroke-width="1.2" stroke-dasharray="4,4"/>');
+      svgParts.push('<text x="' + (W - pad.r - 4) + '" y="' + (parseFloat(parY) - 4) + '" text-anchor="end" font-size="10" font-weight="700" fill="#8C6A28">Par $1,000</text>');
+    }
+    // X ticks
+    for (let x = 1; x <= 8; x += 1) {
+      const px = mapX(x).toFixed(1);
+      svgParts.push('<line x1="' + px + '" y1="' + pad.t + '" x2="' + px + '" y2="' + (H - pad.b) + '" stroke="#F1ECE1" stroke-width="1"/>');
+      svgParts.push('<text x="' + px + '" y="' + (H - pad.b + 16) + '" text-anchor="middle" font-size="10.5" fill="#556274">' + x + '%</text>');
+    }
+    // Axes
+    svgParts.push('<line x1="' + pad.l + '" y1="' + pad.t + '" x2="' + pad.l + '" y2="' + (H - pad.b) + '" stroke="#0F2342" stroke-width="1.5"/>');
+    svgParts.push('<line x1="' + pad.l + '" y1="' + (H - pad.b) + '" x2="' + (W - pad.r) + '" y2="' + (H - pad.b) + '" stroke="#0F2342" stroke-width="1.5"/>');
+
+    // Current market yield vertical guide
+    const curX = mapX(y).toFixed(1);
+    svgParts.push('<line x1="' + curX + '" y1="' + pad.t + '" x2="' + curX + '" y2="' + (H - pad.b) + '" stroke="#0F2342" stroke-width="1.4" stroke-dasharray="3,3"/>');
+    svgParts.push('<text x="' + curX + '" y="' + (pad.t + 11) + '" text-anchor="middle" font-size="10" font-weight="700" fill="#0F2342">y=' + y.toFixed(2) + '%</text>');
+
+    // Plot curves & live dots
+    TENORS.forEach((tenor) => {
+      const d = curvePoints[tenor.years]
+        .map((pt, i) => (i === 0 ? "M" : "L") + mapX(pt.y).toFixed(1) + "," + mapY(pt.p).toFixed(1))
+        .join(" ");
+      svgParts.push('<path d="' + d + '" fill="none" stroke="' + tenor.color + '" stroke-width="2.4"/>');
+      const curP = calcBondPrice(FACE, c, y, tenor.years);
+      const cx = mapX(y).toFixed(1);
+      const cy = mapY(curP).toFixed(1);
+      svgParts.push('<circle cx="' + cx + '" cy="' + cy + '" r="4.5" fill="' + tenor.color + '" stroke="#FFFFFF" stroke-width="1.5"/>');
+    });
+
+    svgEl.innerHTML = svgParts.join("");
+  }
+
+  couponSlider.addEventListener("input", renderPricingModel);
+  yieldSlider.addEventListener("input", renderPricingModel);
+  document.querySelectorAll(".preset-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      couponSlider.value = btn.getAttribute("data-c");
+      yieldSlider.value = btn.getAttribute("data-y");
+      renderPricingModel();
+    });
+  });
+
+  goTo(0);
+  renderPricingModel();
+})();
+</script>
+</body>
+</html>

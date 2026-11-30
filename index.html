@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bond-wiki｜債券與利率 LLM Wiki 與固定收益教學簡報</title>
+  <style>
+    :root {
+      --navy: #0F2342;
+      --navy-mid: #1B365D;
+      --ivory: #FAF8F3;
+      --cream: #F1ECE1;
+      --white: #FFFFFF;
+      --gold: #B69148;
+      --gold-dark: #8C6A28;
+      --gold-soft: #F3EAD6;
+      --ink: #1A2433;
+      --muted: #556274;
+      --border: #DFD8C8;
+      --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "SF Mono", Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      background: var(--navy);
+      color: var(--ivory);
+      border-bottom: 4px solid var(--gold);
+      padding: 14px 24px;
+    }
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.03em;
+    }
+    .tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      border: 1px solid var(--gold);
+      color: #E7D2A2;
+      border-radius: 3px;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+    }
+    .top-links {
+      display: flex;
+      gap: 18px;
+      font-size: 13.5px;
+    }
+    .top-links a {
+      color: #E2E8F0;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .top-links a:hover {
+      color: #E7D2A2;
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 36px 24px 56px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+      color: var(--ivory);
+      border-radius: 10px;
+      border-left: 6px solid var(--gold);
+      padding: 34px 36px;
+      margin-bottom: 28px;
+      box-shadow: 0 10px 28px rgba(15, 35, 66, 0.12);
+    }
+    .hero-kicker {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      color: #E7D2A2;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 30px;
+      line-height: 1.3;
+      color: var(--white);
+    }
+    .hero p {
+      margin: 0 0 22px;
+      color: #D7E0EC;
+      font-size: 15.5px;
+      max-width: 780px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 5px;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+    }
+    .btn-outline {
+      border: 1px solid #9CB0CE;
+      color: var(--ivory);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .section-title {
+      font-size: 19px;
+      color: var(--navy);
+      margin: 28px 0 14px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+    @media (max-width: 820px) {
+      .grid-2, .grid-4 { grid-template-columns: 1fr; }
+    }
+
+    .stat-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+    .stat-num {
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .stat-label {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .card-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 3px;
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+      border: 1px solid #DEC898;
+      width: fit-content;
+    }
+    .card h3 {
+      margin: 0;
+      font-size: 17px;
+      color: var(--navy);
+    }
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .card-link {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy-mid);
+      text-decoration: none;
+    }
+    .card-link:hover {
+      color: var(--gold-dark);
+      text-decoration: underline;
+    }
+
+    .panel {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 22px;
+      font-size: 14px;
+    }
+    .panel ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+    code {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      background: var(--white);
+      padding: 1px 5px;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      color: var(--navy);
+    }
+
+    footer {
+      margin-top: 38px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="tag">LLM WIKI &amp; FIXED INCOME</span>
+        <span>Bond-wiki 專案展示首頁</span>
+      </div>
+      <nav class="top-links" aria-label="主要導覽">
+        <a href="./outputs/why-bond-prices-rise-on-rate-cuts.html">教學簡報</a>
+        <a href="https://github.com/cccindyeah/bond-wiki/blob/main/wiki/index.md">LLM Wiki</a>
+        <a href="https://github.com/cccindyeah/bond-wiki/blob/main/workflow.md">Graph Workflow</a>
+        <a href="https://github.com/cccindyeah/bond-wiki/blob/main/outputs/bond-slides/report.md">執行報告</a>
+        <a href="https://github.com/cccindyeah/bond-wiki">GitHub Repo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-kicker">FIXED INCOME RESEARCH &amp; EDUCATIONAL DELIVERABLE</div>
+      <h1>為什麼降息時，債券價格可能上漲？</h1>
+      <p>
+        本專案參考 Andrej Karpathy 的 <strong>LLM Wiki</strong> 架構，彙整 SEC Investor.gov、FINRA、聯準會（Federal Reserve）、台灣央行與櫃買中心等 10 篇權威官方資料建置「債券與利率」知識庫，並以此為唯一知識來源，透過 10 節點 Graph Workflow 與獨立忠實度審查產出 12 頁互動式教學 HTML 簡報。
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="./outputs/why-bond-prices-rise-on-rate-cuts.html">開啟 12 頁互動教學簡報 &rarr;</a>
+        <a class="btn btn-outline" href="https://github.com/cccindyeah/bond-wiki">瀏覽 GitHub Repository</a>
+      </div>
+    </section>
+
+    <section class="grid-4" aria-label="專案量化成果">
+      <div class="stat-card">
+        <div class="stat-num">10 篇</div>
+        <div class="stat-label">Tier 1 權威機構來源索引</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">14 頁</div>
+        <div class="stat-label">結構化繁中 LLM Wiki 頁面</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">12 頁</div>
+        <div class="stat-label">互動式離線教學簡報（0 溢出）</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">0 錯誤</div>
+        <div class="stat-label">Wiki / Slide Lint &amp; 獨立審查通過</div>
+      </div>
+    </section>
+
+    <h2 class="section-title">核心成果導覽</h2>
+    <section class="grid-2">
+      <article class="card">
+        <div>
+          <span class="card-badge">INTERACTIVE PRESENTATION</span>
+          <h3 style="margin-top:8px;">教學 HTML 簡報（含 Price–Yield Curves 互動工具）</h3>
+          <p style="margin-top:6px;">
+            12 頁深藍×米白×低飽和金色研究報告排版，涵蓋現金流、YTM、翹翹板定價、Duration 公式、央行傳導及「降息未必全漲」實證；Slide 05 提供 2/5/10/30 年期互動定價與曲線模擬。
+          </p>
+        </div>
+        <a class="card-link" href="./outputs/why-bond-prices-rise-on-rate-cuts.html">立即開啟簡報（outputs/why-bond-prices-rise-on-rate-cuts.html） &rarr;</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="card-badge">SINGLE SOURCE OF TRUTH</span>
+          <h3 style="margin-top:8px;">債券與利率 LLM Wiki 知識庫</h3>
+          <p style="margin-top:6px;">
+            依 <code>concepts/</code>、<code>mechanisms/</code>、<code>comparisons/</code>、<code>examples/</code>、<code>myths/</code> 分類編譯 14 頁知識，完整涵蓋 7 大核心主題，並標註 <code>[source: raw/...]</code> 與 <code>[教學設計範例]</code> 界線。
+          </p>
+        </div>
+        <a class="card-link" href="https://github.com/cccindyeah/bond-wiki/blob/main/wiki/index.md">前往 Wiki 總目錄（wiki/index.md） &rarr;</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="card-badge">10-NODE PIPELINE</span>
+          <h3 style="margin-top:8px;">簡報生成 Graph Workflow（含 Mermaid 流程圖）</h3>
+          <p style="margin-top:6px;">
+            規範 Wiki Retrieval → Coverage Check → Evidence Cards → Outline → Human Approval → Slide Drafting → 獨立 Fidelity Check → HTML Rendering → Render Check → Delivery 與三輪局部退回上限。
+          </p>
+        </div>
+        <a class="card-link" href="https://github.com/cccindyeah/bond-wiki/blob/main/workflow.md">檢視 Graph Workflow（workflow.md） &rarr;</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="card-badge">VERIFICATION LOG</span>
+          <h3 style="margin-top:8px;">實際執行、獨立審查與瀏覽器檢查報告</h3>
+          <p style="margin-top:6px;">
+            完整記錄兩輪獨立忠實度審查（Round 1 退回 8 頁修正 → Round 2 全數 APPROVED）、<code>lint_wiki.py</code>／<code>lint_slides.py</code> 腳本輸出、Python 公式驗算與 1280×720 瀏覽器實測結果。
+          </p>
+        </div>
+        <a class="card-link" href="https://github.com/cccindyeah/bond-wiki/blob/main/outputs/bond-slides/report.md">閱讀檢查報告（outputs/bond-slides/report.md） &rarr;</a>
+      </article>
+    </section>
+
+    <h2 class="section-title">專案規範與公開版說明</h2>
+    <section class="panel">
+      <ul>
+        <li><strong>操作憲章與流程</strong>：詳見 <a href="https://github.com/cccindyeah/bond-wiki/blob/main/README.md"><code>README.md</code></a> 與 <a href="https://github.com/cccindyeah/bond-wiki/blob/main/AGENTS.md"><code>AGENTS.md</code></a>。</li>
+        <li><strong>來源授權與公開邊界</strong>：美國聯邦政府公開出版品（SEC Investor.gov、Federal Reserve Board）及台灣央行開放資料（政府資料開放授權條款第 1 版）保留完整摘錄；其餘機構（FINRA、櫃買中心）依網站使用條款考量，公開倉庫僅保留書目中繼資料與官方網址索引（詳見 <a href="https://github.com/cccindyeah/bond-wiki/blob/main/wiki/sources.md"><code>wiki/sources.md</code></a>）。</li>
+      </ul>
+    </section>
+
+    <footer>
+      <span>Bond-wiki｜LLM Wiki &amp; Fixed Income Analytics</span>
+      <span>GitHub Pages · Deployed from <code>main</code> / root</span>
+    </footer>
+  </main>
+</body>
+</html>
